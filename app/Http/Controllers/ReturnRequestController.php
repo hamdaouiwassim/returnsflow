@@ -44,6 +44,16 @@ class ReturnRequestController extends Controller
         return view('returns.create', [
             'products' => Product::orderBy('name')->get(),
             'users' => User::orderBy('name')->get(),
+            'statuses' => ['Reçu','En cours de vérification','Accepté','Refusé','Remboursé'],
+            'advancementStatuses' => [
+                'Nouveau',
+                'En attente client',
+                'En attente fournisseur',
+                'En réparation',
+                'Test en cours',
+                'Résolu',
+                'En attente validation'
+            ]
         ]);
     }
 
